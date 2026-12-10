@@ -1,10 +1,7 @@
 # Wi-Fi Usage QS
 
 A small Vector/LSPosed module that adds a usage pill to the Android Quick Settings
-panel, showing today's traffic for the network that is currently up:
-
-- Wi-Fi connected: `Wi-Fi 7,09 GB`
-- Mobile data active: `Data 387 MB`
+panel, showing today's traffic for whichever network is currently up.
 
 The pill sits in the empty slot left of the page dots, above the brightness
 slider, and fades in/out with the Quick Settings expansion animation.
@@ -14,6 +11,15 @@ slider, and fades in/out with the Quick Settings expansion animation.
 - Android 16 (SystemUI of this ROM; adjust the geometry constants if needed)
 - Root with [Vector](https://github.com/JingMatrix/Vector) (LSPosed fork) and Zygisk
 - Module scope: `com.android.systemui`
+
+## Compatibility
+
+This module is tuned for the Halcyon Android 16 ROM (1080x2460). It is not a
+universal drop-in: the SystemUI hook (`QuickSettingsControllerImpl` /
+`setExpansionHeight`) and the panel geometry constants are specific to this
+build. Other ROMs, resolutions or Quick Settings layouts may need changes in
+`WifiUsageModule.java` (hook) and `QsCardInstaller.java` (position). It is meant
+for ROMs that do not already show network usage in Quick Settings.
 
 ## Install
 
